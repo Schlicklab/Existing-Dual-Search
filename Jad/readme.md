@@ -10,7 +10,19 @@ The script should be run from the main `Existing-Dual-Search` directory so it ca
 
 A sample CT file is provided as `7SAM.ct`.
 
-From the main `Existing-Dual-Search` directory, run:
+From the main `Existing-Dual-Search` directory, first make the dual-graph library files available in the working directory:
 
 ```bash
-python Jad/dualGraphs_ILmax5.py Jad/7SAM.ct
+cp dualeig/*Eigen .
+cp dualadj/V*AdjDG .
+```
+
+Then run:
+
+```bash
+PYTHONPATH=. python Jad/dualGraphs_ILmax5.py Jad/7SAM.ct
+```
+
+The script prints the adjacency matrix, degree matrix, Laplacian eigenvalues, and assigned graph ID if the graph is present in the RAG dual-graph library.
+
+This script follows the original repository setup and is intended for Python 2.
